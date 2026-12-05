@@ -5,11 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Скидки Магнит — Категории</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -17,23 +13,16 @@
             padding: 20px;
             color: #1a1a1a;
         }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        header {
+        .container { max-width: 800px; margin: 0 auto; }
+        header { text-align: center; color: white; margin-bottom: 30px; }
+        h1 { font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        .subtitle { font-size: 16px; opacity: 0.9; }
+        .update-info {
             text-align: center;
             color: white;
-            margin-bottom: 30px;
-        }
-        h1 {
-            font-size: 32px;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-        .subtitle {
-            font-size: 16px;
-            opacity: 0.9;
+            font-size: 13px;
+            opacity: 0.8;
+            margin-bottom: 20px;
         }
         .categories {
             display: grid;
@@ -52,41 +41,20 @@
             align-items: center;
             gap: 12px;
         }
-        .category-card:hover {
+        a.category-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 12px rgba(0,0,0,0.15);
         }
         .category-card.disabled {
-            opacity: 0.6;
+            opacity: 0.5;
             cursor: not-allowed;
         }
-        .category-card.disabled:hover {
-            transform: none;
-        }
-        .icon {
-            font-size: 32px;
-            flex-shrink: 0;
-        }
-        .info {
-            flex: 1;
-        }
-        .name {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-        .status {
-            font-size: 12px;
-            color: #7a7f87;
-        }
-        .status.ready {
-            color: #00a046;
-            font-weight: 600;
-        }
-        .arrow {
-            font-size: 20px;
-            color: #0a66c2;
-        }
+        .icon { font-size: 32px; flex-shrink: 0; }
+        .info { flex: 1; }
+        .name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+        .status { font-size: 12px; color: #7a7f87; }
+        .status.ready { color: #00a046; font-weight: 600; }
+        .arrow { font-size: 20px; color: #0a66c2; }
     </style>
 </head>
 <body>
@@ -95,217 +63,169 @@
             <h1>🛒 Скидки Магнит</h1>
             <p class="subtitle">Выберите категорию для просмотра</p>
         </header>
-        
+        <div class="update-info">
+            Обновлено: 05.12.2026 | Активных категорий: 2 из 26
+        </div>
         <div class="categories">
-            <a href="ryba.html" class="category-card">
-                <div class="icon">🐟</div>
+            <div class="category-card disabled">
+                <div class="icon">🎉</div>
                 <div class="info">
-                    <div class="name">Рыба и морепродукты</div>
-                    <div class="status ready">✓ Доступно</div>
+                    <div class="name">Затеваем праздник</div>
+                    <div class="status">Скоро ✨</div>
                 </div>
-                <div class="arrow">→</div>
-            </a>
-            
-            <a href="stirka.html" class="category-card">
+            </div><div class="category-card disabled">
+                <div class="icon">✨</div>
+                <div class="info">
+                    <div class="name">Только у нас</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">👀</div>
+                <div class="info">
+                    <div class="name">Стоит попробовать</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🎟️</div>
+                <div class="info">
+                    <div class="name">Промокод МАГНИТ</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">📦</div>
+                <div class="info">
+                    <div class="name">Полка находок</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🥗</div>
+                <div class="info">
+                    <div class="name">Готовая еда</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🥦</div>
+                <div class="info">
+                    <div class="name">Питание в балансе</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🥛</div>
+                <div class="info">
+                    <div class="name">Молочный прилавок</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🍞</div>
+                <div class="info">
+                    <div class="name">Хлеб и выпечка</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🍿</div>
+                <div class="info">
+                    <div class="name">Снеки</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🥤</div>
+                <div class="info">
+                    <div class="name">Вода и напитки</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🧸</div>
+                <div class="info">
+                    <div class="name">Для детей</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🐶</div>
+                <div class="info">
+                    <div class="name">Для животных</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><div class="category-card disabled">
+                <div class="icon">🎁</div>
+                <div class="info">
+                    <div class="name">Что ещё интересного</div>
+                    <div class="status">Скоро ✨</div>
+                </div>
+            </div><a href="stirka.html" class="category-card">
                 <div class="icon">🧼</div>
                 <div class="info">
                     <div class="name">Стирка и уборка</div>
                     <div class="status ready">✓ Доступно</div>
                 </div>
                 <div class="arrow">→</div>
-            </a>
-            
-            <a href="prazdnik.html" class="category-card">
-                <div class="icon">🎉</div>
-                <div class="info">
-                    <div class="name">Затеваем праздник</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="tolko_u_nas.html" class="category-card">
-                <div class="icon">✨</div>
-                <div class="info">
-                    <div class="name">Только у нас</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="stoit_poprobovat.html" class="category-card">
-                <div class="icon">👀</div>
-                <div class="info">
-                    <div class="name">Стоит попробовать</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="promokod.html" class="category-card">
-                <div class="icon">🎟</div>
-                <div class="info">
-                    <div class="name">Промокод МАГНИТ</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="nahodki.html" class="category-card">
-                <div class="icon">📦</div>
-                <div class="info">
-                    <div class="name">Полка находок</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="alkogol.html" class="category-card">
+            </a><div class="category-card disabled">
                 <div class="icon">🍷</div>
                 <div class="info">
                     <div class="name">Алкоголь</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="gotovaya_eda.html" class="category-card">
-                <div class="icon">🥗</div>
-                <div class="info">
-                    <div class="name">Готовая еда</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="balans.html" class="category-card">
-                <div class="icon">🥦</div>
-                <div class="info">
-                    <div class="name">Питание в балансе</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="moloko.html" class="category-card">
-                <div class="icon">🥛</div>
-                <div class="info">
-                    <div class="name">Молочный прилавок</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="ovoshi.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🍎</div>
                 <div class="info">
                     <div class="name">Овощи и фрукты</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="hleb.html" class="category-card">
-                <div class="icon">🍞</div>
-                <div class="info">
-                    <div class="name">Хлеб и выпечка</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="bakal.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🌾</div>
                 <div class="info">
                     <div class="name">Бакалея</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="konservy.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🥫</div>
                 <div class="info">
                     <div class="name">Консервы</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="myaso.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🍗</div>
                 <div class="info">
-                    <div class="name">Птица и мясо</div>
+                    <div class="name">Птица мясо</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="zamorozka.html" class="category-card">
+            </div><a href="ryba.html" class="category-card">
+                <div class="icon">🐟</div>
+                <div class="info">
+                    <div class="name">Рыба морепродукты</div>
+                    <div class="status ready">✓ Доступно</div>
+                </div>
+                <div class="arrow">→</div>
+            </a><div class="category-card disabled">
                 <div class="icon">🧊</div>
                 <div class="info">
                     <div class="name">Заморозка</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="sladosti.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🍬</div>
                 <div class="info">
                     <div class="name">Сладости</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="sneki.html" class="category-card">
-                <div class="icon">🍿</div>
-                <div class="info">
-                    <div class="name">Снеки</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="chai.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">☕</div>
                 <div class="info">
-                    <div class="name">Чай, кофе, какао</div>
+                    <div class="name">Чай кофе какао</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="napitki.html" class="category-card">
-                <div class="icon">🥤</div>
-                <div class="info">
-                    <div class="name">Вода и напитки</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="deti.html" class="category-card">
-                <div class="icon">🧸</div>
-                <div class="info">
-                    <div class="name">Для детей</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="zhivotnye.html" class="category-card">
-                <div class="icon">🐶</div>
-                <div class="info">
-                    <div class="name">Для животных</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
-            
-            <a href="gigiena.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🧴</div>
                 <div class="info">
                     <div class="name">Гигиена и уход</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="dom.html" class="category-card">
+            </div><div class="category-card disabled">
                 <div class="icon">🏠</div>
                 <div class="info">
                     <div class="name">Для дома и не только</div>
                     <div class="status">Скоро ✨</div>
                 </div>
-            </a>
-            
-            <a href="interesnoe.html" class="category-card">
-                <div class="icon">📦</div>
-                <div class="info">
-                    <div class="name">Что ещё интересного</div>
-                    <div class="status">Скоро ✨</div>
-                </div>
-            </a>
+            </div>
         </div>
     </div>
 </body>
