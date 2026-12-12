@@ -5,17 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Скидки Магнит — Категории</title>
     <style>
+        :root {
+            --bg:#0f1115;--card:#1a1d23;--text:#e8eaed;--muted:#9aa0a6;
+            --accent:#34d399;--blue:#4a9eff;--border:#2d3139;
+            --gradient:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);
+            --shadow:0 4px 6px rgba(0,0,0,0.3);
+        }
+        [data-theme="light"] {
+            --bg:#f4f5f7;--card:#fff;--text:#1a1a1a;--muted:#7a7f87;
+            --accent:#00a046;--blue:#0a66c2;--border:#e3e6ea;
+            --gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+            --shadow:0 4px 6px rgba(0,0,0,0.1);
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--gradient);
             min-height: 100vh;
             padding: 20px;
-            color: #1a1a1a;
+            color: var(--text);
+            transition: background .3s, color .3s;
         }
         .container { max-width: 800px; margin: 0 auto; }
-        header { text-align: center; color: white; margin-bottom: 30px; }
-        h1 { font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+        header { text-align: center; color: white; margin-bottom: 30px; position: relative; }
+        h1 { font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
         .subtitle { font-size: 16px; opacity: 0.9; }
         .update-info {
             text-align: center;
@@ -30,20 +43,20 @@
             gap: 15px;
         }
         .category-card {
-            background: white;
+            background: var(--card);
+            color: var(--text);
             border-radius: 12px;
             padding: 16px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s, background 0.3s, color 0.3s;
             text-decoration: none;
-            color: inherit;
             display: flex;
             align-items: center;
             gap: 12px;
         }
         a.category-card:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
         }
         .category-card.disabled {
             opacity: 0.5;
@@ -52,19 +65,35 @@
         .icon { font-size: 32px; flex-shrink: 0; }
         .info { flex: 1; }
         .name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
-        .status { font-size: 12px; color: #7a7f87; }
-        .status.ready { color: #00a046; font-weight: 600; }
-        .arrow { font-size: 20px; color: #0a66c2; }
+        .status { font-size: 12px; color: var(--muted); }
+        .status.ready { color: var(--accent); font-weight: 600; }
+        .arrow { font-size: 20px; color: var(--blue); }
+        .theme-toggle {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Сменить тему">☀️</button>
             <h1>🛒 Скидки Магнит</h1>
             <p class="subtitle">Выберите категорию для просмотра</p>
         </header>
         <div class="update-info">
-            Обновлено: 12.12.2026 12:17 | Активных категорий: 10 из 26
+            Обновлено: 12.12.2026 20:53 | Активных категорий: 10 из 26
         </div>
         <div class="categories">
             <a href="html/moloko.html" class="category-card">
@@ -236,5 +265,24 @@
             </div>
         </div>
     </div>
+    <script>
+        (function(){
+            const saved = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+        function toggleTheme(){
+            const cur = document.documentElement.getAttribute('data-theme');
+            const next = cur === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            updateThemeIcon();
+        }
+        function updateThemeIcon(){
+            const theme = document.documentElement.getAttribute('data-theme');
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+        updateThemeIcon();
+    </script>
 </body>
 </html>
