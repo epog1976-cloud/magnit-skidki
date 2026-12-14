@@ -27,7 +27,7 @@
             transition: background .3s, color .3s;
         }
         .container { max-width: 800px; margin: 0 auto; }
-        header { text-align: center; color: white; margin-bottom: 30px; position: relative; }
+        header { text-align: center; color: white; margin-bottom: 30px; position: relative; padding-right: 60px; }
         h1 { font-size: 32px; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
         .subtitle { font-size: 16px; opacity: 0.9; }
         .update-info {
@@ -62,6 +62,26 @@
             opacity: 0.5;
             cursor: not-allowed;
         }
+        /* ✅ НОВОЕ: Выделение карточки "Горячие предложения" */
+        .category-card.all-discounts {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #ff4757 0%, #ff6b81 100%);
+            color: white;
+            border: 2px solid #ff4757;
+        }
+        [data-theme="light"] .category-card.all-discounts {
+            background: linear-gradient(135deg, #e30613 0%, #ff4757 100%);
+            color: white;
+        }
+        .category-card.all-discounts .status.ready {
+            color: rgba(255,255,255,0.9);
+        }
+        .category-card.all-discounts .arrow {
+            color: white;
+        }
+        .category-card.all-discounts .name {
+            font-size: 18px;
+        }
         .icon { font-size: 32px; flex-shrink: 0; }
         .info { flex: 1; }
         .name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
@@ -93,10 +113,17 @@
             <p class="subtitle">Выберите категорию для просмотра</p>
         </header>
         <div class="update-info">
-            Обновлено: 14.12.2026 06:03 | Активных категорий: 10 из 26
+            Обновлено: 14.12.2026 12:13 | Активных категорий: 10 из 26
         </div>
         <div class="categories">
-            <a href="html/moloko.html" class="category-card">
+            <a href="html/all.html" class="category-card all-discounts">
+            <div class="icon">🔥</div>
+            <div class="info">
+                <div class="name">Горячие предложения</div>
+                <div class="status ready">✓ Топ скидок со всего каталога</div>
+            </div>
+            <div class="arrow">→</div>
+        </a><a href="html/moloko.html" class="category-card">
                 <div class="icon">🥛</div>
                 <div class="info">
                     <div class="name">Молочный прилавок</div>
