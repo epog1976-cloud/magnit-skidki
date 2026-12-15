@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Готовая еда — скидки</title>
+<style>
+:root{--bg:#0f1115;--card:#1a1d23;--text:#e8eaed;--muted:#9aa0a6;--accent:#ff4757;--accent2:#34d399;--border:#2d3139;--blue:#4a9eff;}
+[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--text:#1a1a1a;--muted:#7a7f87;--accent:#e30613;--accent2:#00a046;--border:#e3e6ea;--blue:#0a66c2;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.4;transition:background .3s,color .3s}
+header{position:sticky;top:0;z-index:10;background:var(--card);padding:10px 50px 8px 12px;border-bottom:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.2);transition:background .3s,border-color .3s}
+h1{font-size:16px;margin:0 0 8px;font-weight:700}
+.controls{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.controls input,.controls select{flex:1 1 140px;min-width:0;padding:9px 10px;font-size:15px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);transition:background .3s,border-color .3s,color .3s}
+.price-range{display:flex;gap:6px;flex:1 1 100%;align-items:center;min-width:0;width:100%}
+.price-range input{flex:1;width:0;min-width:0;padding:9px 10px;font-size:15px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--text);-moz-appearance:textfield}
+.price-range input::-webkit-outer-spin-button,.price-range input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.price-range .sep{color:var(--muted);font-size:13px;flex-shrink:0}
+.count{font-size:12px;color:var(--muted);margin-top:6px}
+main{padding:10px 10px 40px}
+.card{background:var(--card);border-radius:14px;padding:12px;margin-bottom:10px;border:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.2);width:100%;max-width:100%;overflow:hidden;transition:background .3s,border-color .3s}
+.card .name{font-weight:600;font-size:15px;margin-bottom:6px;word-break:break-word;line-height:1.3}
+.rating{font-size:13px;color:#f59e0b;margin-bottom:6px;display:flex;align-items:center;gap:4px;font-weight:600}
+.rating-count{color:var(--muted);font-size:12px;font-weight:400}
+.article-id{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text);font-weight:700;margin-bottom:6px;padding:4px 8px;border-radius:6px;background:rgba(128,128,128,.15);cursor:pointer;transition:background .2s;user-select:all}
+.article-id:active{background:rgba(128,128,128,.3)}
+.article-id .copy-hint{opacity:0.6;margin-left:4px;font-size:12px;font-weight:400}
+.row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-size:20px;font-weight:800;color:var(--accent);white-space:nowrap}
+.old{font-size:13px;color:var(--muted);text-decoration:line-through;white-space:nowrap}
+.disc{background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap}
+.stores-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)}
+.store-item{display:flex;flex-direction:column;gap:4px;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px;transition:background .2s;background:rgba(128,128,128,.08);min-width:0;width:100%;overflow:hidden}
+.store-item:active{background:rgba(128,128,128,.2)}
+.store-item .addr{margin-top:0;display:flex;align-items:flex-start;gap:6px;color:var(--text);font-weight:500;min-width:0;word-break:break-word;line-height:1.3;flex:1}
+.copy-hint-btn{font-size:14px;opacity:0.4;margin-left:auto;flex-shrink:0}
+.btn{display:block;width:100%;text-align:center;margin-top:10px;padding:11px;color:#fff;border:none;border-radius:10px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn:active{opacity:.8}
+.btn-name{background:var(--blue)}
+.btn-copied{background:var(--accent2) !important}
+.btn-back{display:inline-block;width:auto;padding:6px 12px;margin-bottom:8px;font-size:13px;background:var(--blue);color:#fff;border-radius:8px;text-decoration:none}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+.prod-img{width:100%;max-width:100%;height:auto;max-height:200px;object-fit:contain;border-radius:8px;margin-bottom:8px;cursor:zoom-in;background:var(--card);display:block}
+.modal{display:none;position:fixed;z-index:1000;left:0;top:0;width:100%;height:100%;background-color:rgba(0,0,0,0.9);justify-content:center;align-items:center}
+.modal img{max-width:90%;max-height:90%;object-fit:contain;border-radius:8px}
+.modal.active{display:flex}
+.modal-close{position:absolute;top:20px;right:30px;color:#fff;font-size:40px;font-weight:bold;cursor:pointer}
+.theme-toggle{position:absolute;top:10px;right:12px;background:transparent;border:none;font-size:22px;cursor:pointer;padding:6px 10px;border-radius:50%;transition:background .2s;z-index:11}
+.theme-toggle:hover{background:rgba(128,128,128,.15)}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html" class="btn-back">← Назад к категориям</a>
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Сменить тему">☀️</button>
+<h1>Готовая еда — скидки</h1>
+<div class="controls">
+<input id="q" type="search" placeholder="Поиск по названию…" autocomplete="off">
+<select id="shop"><option value="">Все магазины</option></select>
+<select id="minDisc">
+<option value="0">Любая скидка</option>
+<option value="25">от 25%</option>
+<option value="40">от 40%</option>
+<option value="50" selected>от 50%</option>
+<option value="60">от 60%</option>
+<option value="70">от 70%</option>
+</select>
+</div>
+<div class="controls">
+<div class="price-range">
+<input id="priceMin" type="number" placeholder="Цена от, ₽" min="0" step="1">
+<span class="sep">—</span>
+<input id="priceMax" type="number" placeholder="Цена до, ₽" min="0" step="1">
+</div>
+</div>
+<div class="count" id="count"></div>
+</header>
+<main id="list"></main>
+
+<div id="imgModal" class="modal" onclick="closeModal()">
+<span class="modal-close">&times;</span>
+<img id="modalImg" src="">
+</div>
+
+<script>
+(function(){
+    const saved = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', saved);
+})();
+function toggleTheme(){
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    updateThemeIcon();
+}
+function updateThemeIcon(){
+    const theme = document.documentElement.getAttribute('data-theme');
+    const btn = document.getElementById('themeToggle');
+    if (btn) btn.textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+updateThemeIcon();
+
+const DATA = [{"name": "Фруктовый напиток Клубничный Мохито 300мл", "id": "8000139365", "price": 49.99, "old": 119.99, "disc": 58.0, "image": "https://images-foodtech.magnit.ru/pcfN9Mui_B0eXM1sZEiwEjpxrM_CbnSwKzoIWOk9eSI/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000139365/image/0d72ed185cfc173bdd6033cc09e31427.jpeg@webp", "rating": 4.9, "scores_count": 23, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 1}]}, {"name": "Фруктовый напиток Облепиха-апельсин 300мл", "id": "8000092109", "price": 49.99, "old": 119.99, "disc": 58.0, "image": "https://images-foodtech.magnit.ru/2_jZ74V8TVLzPW7xCJce9h0yKSkSgHSzXLygsuX-V0Y/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000092109/image/bdb54ab3a3d4463d5a4a452e2bf249fd.jpeg@webp", "rating": 4.9, "scores_count": 108, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 4}]}, {"name": "Закуска Горошница классическая 200г", "id": "1000548484", "price": 56.99, "old": 113.99, "disc": 50.0, "image": "https://images-foodtech.magnit.ru/XRR8sFu2CkyZwK4473wf_HRAIejz5tnlTcA7c18SJhA/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000548484/image/154b48bef120de8f3bc230b3030fd3ed.jpeg@webp", "rating": 4.8, "scores_count": 104, "stores": [{"address": "Тихорецк, ул. Калинина, д 101", "stock": 1}, {"address": "Тихорецк, ул. Чапаева, д 21", "stock": 1}]}, {"name": "Заливное из курицы и индейки Зожно Несложно 300г", "id": "8000144367", "price": 209.99, "old": 419.99, "disc": 50.0, "image": "https://images-foodtech.magnit.ru/0nv6djQra0Y5j6jj-oNCqdpg6B1H9PEIWiFgH5Bzo_U/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000144367/image/7d30c5c1aa252804170bdec17383a0b7.jpeg@webp", "rating": 4.8, "scores_count": 604, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 2}]}, {"name": "Суп Солянка Домашняя 250г", "id": "1000581623", "price": 69.99, "old": 129.99, "disc": 46.0, "image": "https://images-foodtech.magnit.ru/8RD1kaucScA1y09_jftD8gqW08v6iTTVRbvR2z2wByU/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000581623/image/49e4b16e586f4f1d2311c413b619697c.jpeg@webp", "rating": 4.8, "scores_count": 951, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 3}]}, {"name": "Оладьи печеночные 300г", "id": "1000138714", "price": 129.99, "old": 229.99, "disc": 43.0, "image": "https://images-foodtech.magnit.ru/GuK-VgXRPS0eH7rPySp9Hs_cQt3DgYKmCoVyjY8c_QM/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000138714/image/a6823da7390a3395c0e6e514fe4a8b01.jpeg@webp", "rating": 4.7, "scores_count": 602, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 1}]}, {"name": "Плов с курицей 250г", "id": "1000126406", "price": 99.99, "old": 169.99, "disc": 41.0, "image": "https://images-foodtech.magnit.ru/tZRJ2Kl3bUMJ-zi0jf_2uzQu_bnhGJ1iNPph_cEzx-k/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000126406/image/ad23c1b08704564b0a9bd2f1511ec9cc.jpeg@webp", "rating": 4.5, "scores_count": 393, "stores": [{"address": "Тихорецк, ул. Гражданская, д 100 к 1", "stock": 3}]}, {"name": "Макароны по-флотски 250г", "id": "8000116274", "price": 95.99, "old": 159.99, "disc": 40.0, "image": "https://images-foodtech.magnit.ru/EHDVEriLA6kvc8g1r0-2ZH3zLJB7eTjL-AaFl4MB3vg/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000116274/image/887d2ee73c43f31adaeb8f1ced80ccbf.jpeg@webp", "rating": 4.7, "scores_count": 167, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 2}]}, {"name": "Паста Болоньезе 250г", "id": "1000126408", "price": 113.99, "old": 189.99, "disc": 40.0, "image": "https://images-foodtech.magnit.ru/vAC2dWHGQWGgqrgHB8OaFrc9mmM4Spzu-m1AppPdIgg/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000126408/image/157f8c4f614db2007a9dacac87b2346e.jpeg@webp", "rating": 4.9, "scores_count": 227, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 4}]}, {"name": "Паста Карбонара 250г", "id": "1000126403", "price": 113.99, "old": 189.99, "disc": 40.0, "image": "https://images-foodtech.magnit.ru/krvmHZwk-6PhIbeorTcKP8StECcem9c5ZNRW1-DEmq0/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000126403/image/4507f02fbd31d81a2bba5f4487fd5733.jpeg@webp", "rating": 4.2, "scores_count": 363, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 4}]}, {"name": "Сырники классические 240г", "id": "1000581619", "price": 109.99, "old": 179.99, "disc": 38.0, "image": "https://images-foodtech.magnit.ru/QmnhnB-iKBcWk8J1wTkTJq5Vu6drzcaTTWC4lMFuv6s/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000581619/image/d999b42967f1d52befa401932b6910f9.jpeg@webp", "rating": 4.7, "scores_count": 2209, "stores": [{"address": "Тихорецк г, Чапаева ул, дом № 1, корпус Ж", "stock": 2}]}, {"name": "Салат Фунчоза по-корейски 200г", "id": "1000297797", "price": 68.99, "old": 109.99, "disc": 37.0, "image": "https://images-foodtech.magnit.ru/YyBa-ELjEfEuHXLsK59sqdWipZ5otO91BFbr2Ml3MKQ/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000297797/image/52220d11ef6f91fcaea14eba8e7efb34.jpeg@webp", "rating": 4.1, "scores_count": 93, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 1}]}, {"name": "Котлета с пюре 250г", "id": "1000268613", "price": 133.99, "old": 209.99, "disc": 36.0, "image": "https://images-foodtech.magnit.ru/0XgU_hw53B6pnXZjWFAabHr25NKfA3Ii6fEXDlX4m7k/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000268613/image/8fb4aeb63fdd4b04f589d53e711e575d.jpeg@webp", "rating": 4.2, "scores_count": 448, "stores": [{"address": "Новорождественская, ул. Ленина, д 2", "stock": 7}]}, {"name": "Сырники жареные 220г", "id": "8000074445", "price": 109.99, "old": 169.99, "disc": 35.0, "image": "https://images-foodtech.magnit.ru/R6Ii_qaqzKHbe2oGG45QWFzzfgCLQPnsY9B88xUGZo0/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000074445/image/2248adfe3f8669469eaefb0dc93d14f3.jpeg@webp", "rating": 4.7, "scores_count": 17, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 1}]}, {"name": "Пирожное Картошка Классическое в молочном бельгийском шоколаде 36 Копеек 45г", "id": "1000510907", "price": 58.99, "old": 89.99, "disc": 34.0, "image": "https://images-foodtech.magnit.ru/1mNG2uO09YtkSkOeapXYEHI0QaF7dV-3Va6zWnD9OCI/rs:fit:416:416/plain/s3://img-dostavka/uf/59e/59ee62aa3da7c3e8a40f88ef8ec7f129/eae1947ab528de1805a5ac33123d2a7c.jpeg@webp", "rating": 4.8, "scores_count": 1460, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 11}, {"address": "Тихорецк, ул. Калинина, д 101", "stock": 9}, {"address": "ул. Меньшикова, д 232А", "stock": 10}, {"address": "Тихорецк, ул. Энгельса, д 39", "stock": 12}, {"address": "Тихорецк г, Восточная ул, дом № 60", "stock": 6}, {"address": "Тихорецк, ул. Чапаева, д 21", "stock": 11}, {"address": "Тихорецк, ул. Энгельса, д 168", "stock": 10}, {"address": "Фастовецкая, ул. Ленина, д 3", "stock": 6}, {"address": "Новорождественская, ул. Ленина, д 2", "stock": 15}, {"address": "Тихорецк, ул. Гражданская, д 100 к 1", "stock": 3}, {"address": "Тихорецк, ул. Ленинградская, д 148 к 1", "stock": 10}, {"address": "Тихорецк, ул. Октябрьская, д 8А", "stock": 13}, {"address": "Тихорецк, ул. Ленинградская, д 199", "stock": 6}, {"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 13}]}, {"name": "Сырники классические 240г", "id": "1000581619", "price": 119.99, "old": 179.99, "disc": 33.0, "image": "https://images-foodtech.magnit.ru/QmnhnB-iKBcWk8J1wTkTJq5Vu6drzcaTTWC4lMFuv6s/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000581619/image/d999b42967f1d52befa401932b6910f9.jpeg@webp", "rating": 4.7, "scores_count": 2209, "stores": [{"address": "Новорождественская, ул. Ленина, д 2", "stock": 3}]}, {"name": "Котлета с пюре 250г", "id": "1000268613", "price": 139.99, "old": 209.99, "disc": 33.0, "image": "https://images-foodtech.magnit.ru/0XgU_hw53B6pnXZjWFAabHr25NKfA3Ii6fEXDlX4m7k/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000268613/image/8fb4aeb63fdd4b04f589d53e711e575d.jpeg@webp", "rating": 4.2, "scores_count": 448, "stores": [{"address": "Тихорецк, ул. Ленинградская, д 356", "stock": 4}]}, {"name": "Котлета с пюре 250г", "id": "1000268613", "price": 149.99, "old": 219.99, "disc": 31.0, "image": "https://images-foodtech.magnit.ru/0XgU_hw53B6pnXZjWFAabHr25NKfA3Ii6fEXDlX4m7k/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000268613/image/8fb4aeb63fdd4b04f589d53e711e575d.jpeg@webp", "rating": 4.2, "scores_count": 448, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 3}, {"address": "Тихорецк, ул. Октябрьская, д 8А", "stock": 2}]}, {"name": "Блины с ветчиной и сыром 360г", "id": "1000498736", "price": 149.99, "old": 219.99, "disc": 31.0, "image": "https://images-foodtech.magnit.ru/D57h8B2gVW6AHeSDafCC5VK9ZFZuLrCzaStlCtFgNQg/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000498736/image/7c3dadd6aa3fddb8d9f4055cf6682b03.jpeg@webp", "rating": 4.3, "scores_count": 1133, "stores": [{"address": "Тихорецк, ул. Энгельса, д 39", "stock": 2}]}, {"name": "Плов с курицей 250г", "id": "1000126406", "price": 119.99, "old": 169.99, "disc": 29.0, "image": "https://images-foodtech.magnit.ru/tZRJ2Kl3bUMJ-zi0jf_2uzQu_bnhGJ1iNPph_cEzx-k/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000126406/image/ad23c1b08704564b0a9bd2f1511ec9cc.jpeg@webp", "rating": 4.5, "scores_count": 393, "stores": [{"address": "Новорождественская, ул. Ленина, д 2", "stock": 3}]}, {"name": "Блины с ветчиной и сыром 360г", "id": "1000498736", "price": 154.99, "old": 219.99, "disc": 29.0, "image": "https://images-foodtech.magnit.ru/D57h8B2gVW6AHeSDafCC5VK9ZFZuLrCzaStlCtFgNQg/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000498736/image/7c3dadd6aa3fddb8d9f4055cf6682b03.jpeg@webp", "rating": 4.3, "scores_count": 1133, "stores": [{"address": "Новорождественская, ул. Ленина, д 2", "stock": 3}, {"address": "Тихорецк, ул. Ленинградская, д 356", "stock": 4}]}, {"name": "Ризотто с тунцом Магуро 230г", "id": "8000108210", "price": 199.99, "old": 279.99, "disc": 28.0, "image": "https://images-foodtech.magnit.ru/Vk61DwdFuy9DQBNe1720nW5Af17hzP1kdFPbhrK8Ncs/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000108210/image/3ab79c71f34120f8320cccccce84fc0b.jpeg@webp", "rating": 4.5, "scores_count": 4, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 12}]}, {"name": "Блины с мясом 180г", "id": "1000394738", "price": 86.99, "old": 119.99, "disc": 27.0, "image": "https://images-foodtech.magnit.ru/h8AHEjE7C1U1xUzIkrQAb9bb2kwnIle-m8RVmAKoOMM/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000394738/image/381676b174ab366132beafe7b84d6adc.jpeg@webp", "rating": 4.5, "scores_count": 691, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 6}]}, {"name": "Набор пирожных Ассорти Золотой колос 155г", "id": "1000558400", "price": 145.99, "old": 199.99, "disc": 27.0, "image": "https://images-foodtech.magnit.ru/SjgTphfIK1EAjDMqomXovcIa4co5PRN6hs0EIPidGGI/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000558400/image/4550521eef51497da7662ae8fd4a8719.jpeg@webp", "rating": 4.6, "scores_count": 125, "stores": [{"address": "Тихорецк, ул. Чапаева, д 21", "stock": 4}]}, {"name": "Филе тунца с кускусом и бобами Магуро 230г", "id": "8000108211", "price": 209.99, "old": 279.99, "disc": 25.0, "image": "https://images-foodtech.magnit.ru/fJuv1WYAbcTS_U1oUPwNxZuoxP9I-fNsj5LqOXM4Oy4/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000108211/image/44d8dbbca27eb23eec7adc5ad655e39e.jpeg@webp", "rating": 4.8, "scores_count": 38, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 9}]}, {"name": "Пирожное Трубочка слоеная с Крем-брюле Золотой колос 150г", "id": "1000122156", "price": 113.99, "old": 149.99, "disc": 24.0, "image": "https://images-foodtech.magnit.ru/DNga7DklcoJwE6eFOrh1clZpg_VZguQxGl1onczcQao/rs:fit:416:416/plain/s3://img-dostavka/uf/096/09694ea360e305dff82528e901e09647/a218ea1ef0298cb29684f8443bcc9589.jpeg@webp", "rating": 4.8, "scores_count": 97, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 1}]}, {"name": "Гавайская смесь с тунцом+соус сальса Магуро 230г", "id": "8000108212", "price": 249.99, "old": 329.99, "disc": 24.0, "image": "https://images-foodtech.magnit.ru/cJa1okupaSjFBF1oz2adKRFpB1zUQ57P0iKN3S2XhNw/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000108212/image/10cb4064b6d7d2ebd4dc369325dea0eb.jpeg@webp", "rating": 4.7, "scores_count": 87, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 15}]}, {"name": "Плов с курицей 250г", "id": "1000126406", "price": 129.99, "old": 169.99, "disc": 23.0, "image": "https://images-foodtech.magnit.ru/tZRJ2Kl3bUMJ-zi0jf_2uzQu_bnhGJ1iNPph_cEzx-k/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000126406/image/ad23c1b08704564b0a9bd2f1511ec9cc.jpeg@webp", "rating": 4.5, "scores_count": 393, "stores": [{"address": "Тихорецк, ул. Ленинградская, д 356", "stock": 1}]}, {"name": "Сырники жареные с изюмом 220г", "id": "8000074446", "price": 139.99, "old": 179.99, "disc": 22.0, "image": "https://images-foodtech.magnit.ru/zDDqFKVRzOOfGjjcpbCGgNOcJNppTEgxnvndh55RfbU/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000074446/image/b5630daafbb8da4f71ab438448492714.jpeg@webp", "rating": 4.7, "scores_count": 13, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 2}]}, {"name": "Сырники с малиной 110г", "id": "8000074448", "price": 95.99, "old": 119.99, "disc": 20.0, "image": "https://images-foodtech.magnit.ru/jZ7HEodXkA-5c2iAv_z8Kz2qchtnkmMkptkUmMSItl4/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/8000074448/image/935072b0c95206fb4c6654e9d66526c1.jpeg@webp", "rating": 4.1, "scores_count": 27, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 2}]}, {"name": "Блины с мясом 180г", "id": "1000394738", "price": 95.99, "old": 119.99, "disc": 20.0, "image": "https://images-foodtech.magnit.ru/h8AHEjE7C1U1xUzIkrQAb9bb2kwnIle-m8RVmAKoOMM/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000394738/image/381676b174ab366132beafe7b84d6adc.jpeg@webp", "rating": 4.5, "scores_count": 691, "stores": [{"address": "Тихорецк, ул. Подвойского, д 51", "stock": 5}]}, {"name": "Паста Карбонара 250г", "id": "1000126403", "price": 143.99, "old": 179.99, "disc": 20.0, "image": "https://images-foodtech.magnit.ru/krvmHZwk-6PhIbeorTcKP8StECcem9c5ZNRW1-DEmq0/rs:fit:416:416/plain/s3://img-dostavka/pim/goods/1000126403/image/4507f02fbd31d81a2bba5f4487fd5733.jpeg@webp", "rating": 4.2, "scores_count": 363, "stores": [{"address": "Тихорецк, ул. Энгельса, д 168", "stock": 3}, {"address": "Тихорецк, ул. Ленинградская, д 356", "stock": 4}]}, {"name": "Напиток фруктовый чай со вкусом лимон-лайм 400мл", "id": "1000579168", "price": 199.99, "old": 249.99, "disc": 20.0, "image": "https://images-foodtech.magnit.ru/SD74YXr7bylmRyF4bF2xuMfROcx2WIfG120dBINArLU/rs:fit:416:416/plain/s3://img-dostavka/uf/42a/42a9a61028591fa3d85119ffbd19d4d7/04e4e90623e39759c436b33f1b0ed219.jpeg@webp", "rating": 4.9, "scores_count": 345, "stores": [{"address": "Тихорецк, ул. Шоссейная, д 3", "stock": 10}]}];
+const listEl = document.getElementById('list');
+const countEl = document.getElementById('count');
+const qEl = document.getElementById('q');
+const shopEl = document.getElementById('shop');
+const minDiscEl = document.getElementById('minDisc');
+const priceMinEl = document.getElementById('priceMin');
+const priceMaxEl = document.getElementById('priceMax');
+
+const shops = [...new Set(DATA.flatMap(d => d.stores.map(s => s.address)))].sort((a,b)=>a.localeCompare(b,'ru'));
+shops.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; shopEl.appendChild(o); });
+const fmt = n => (n == null ? '—' : n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+function copyText(text, btn){
+    const done = () => { 
+        const old = btn.innerHTML; 
+        btn.innerHTML = '✓ Скопировано'; 
+        setTimeout(() => { btn.innerHTML = old; }, 1500); 
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) { 
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done)); 
+    } else { 
+        fallbackCopy(text, done); 
+    }
+}
+function fallbackCopy(text, done){
+    const ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ prompt('Скопируйте вручную:', text); }
+    document.body.removeChild(ta);
+}
+
+function openModal(src) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('imgModal').classList.add('active');
+}
+function closeModal() {
+    document.getElementById('imgModal').classList.remove('active');
+}
+
+function render(){
+    const q = qEl.value.trim().toLowerCase(); 
+    const shop = shopEl.value; 
+    const minD = +minDiscEl.value;
+    const priceMin = priceMinEl.value !== '' ? +priceMinEl.value : null;
+    const priceMax = priceMaxEl.value !== '' ? +priceMaxEl.value : null;
+
+    const filtered = DATA.filter(d => {
+        if (d.disc < minD) return false;
+        if (q && !d.name.toLowerCase().includes(q)) return false;
+        if (shop) {
+            const hasShop = d.stores.some(s => s.address === shop);
+            if (!hasShop) return false;
+        }
+        if (priceMin !== null && (d.price === null || d.price < priceMin)) return false;
+        if (priceMax !== null && (d.price === null || d.price > priceMax)) return false;
+        return true;
+    }).sort((a,b) => b.disc - a.disc || a.price - b.price);
+
+    countEl.textContent = `Найдено: ${filtered.length} из ${DATA.length}`;
+    if (!filtered.length){ listEl.innerHTML = '<div class="empty">Ничего не найдено</div>'; return; }
+
+    listEl.innerHTML = filtered.map((d, i) => {
+        const imgHtml = d.image ? `<img src="${d.image}" class="prod-img" onclick="openModal(this.src)">` : '';
+        const ratingHtml = d.rating ? `<div class="rating">⭐ ${d.rating} <span class="rating-count">(${d.scores_count ? Number(d.scores_count).toLocaleString('ru-RU') : '0'})</span></div>` : '';
+        const articleHtml = d.id ? `<div class="article-id" onclick="copyText('${d.id}', this)">🔖 Арт: ${d.id} <span class="copy-hint">📋</span></div>` : '';
+
+        const displayStores = shop ? d.stores.filter(s => s.address === shop) : d.stores;
+
+        const storesHtml = displayStores.map(s => {
+            const stockClass = s.stock > 0 ? 'stock-ok' : 'stock-no';
+            const stockText = s.stock > 0 ? `В наличии: ${s.stock} шт.` : 'Нет в наличии';
+            const safeAddress = s.address.replace(/'/g, "\'").replace(/"/g, '&quot;');
+            return `<div class="store-item" onclick="copyText('${safeAddress}', this)">
+                <span class="${stockClass}">${stockText}</span>
+                <span class="addr">📍 ${s.address} <span class="copy-hint-btn">📋</span></span>
+            </div>`;
+        }).join('');
+
+        return `
+        <article class="card">
+            ${imgHtml}
+            <div class="name">${d.name}</div>
+            ${ratingHtml}
+            ${articleHtml}
+            <div class="row">
+                <span class="price">${fmt(d.price)} ₽</span>
+                <span class="old">${fmt(d.old)} ₽</span>
+                <span class="disc">−${d.disc}%</span>
+            </div>
+            <div class="stores-list">
+                ${storesHtml}
+            </div>
+            <button class="btn btn-name" data-copy="name" data-idx="${i}">Скопировать название товара</button>
+        </article>`;
+    }).join('');
+
+    listEl.querySelectorAll('button[data-copy]').forEach(btn => {
+        const idx = +btn.dataset.idx; const item = filtered[idx];
+        btn.addEventListener('click', () => { copyText(item.name, btn); });
+    });
+}
+qEl.addEventListener('input', render); 
+shopEl.addEventListener('change', render); 
+minDiscEl.addEventListener('change', render);
+priceMinEl.addEventListener('input', render);
+priceMaxEl.addEventListener('input', render);
+render();
+</script>
+</body>
+</html>
