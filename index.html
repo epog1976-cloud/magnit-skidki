@@ -236,7 +236,14 @@
         .result-id {
             font-size: 12px;
             color: var(--muted);
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: rgba(128,128,128,.15);
+            user-select: all;
+            transition: background .2s;
         }
+        .result-id:hover { background: rgba(128,128,128,.3); }
     </style>
 </head>
 <body>
@@ -254,7 +261,7 @@
         </div>
 
         <div class="update-info">
-            Обновлено: 18.12.2026 13:22 | Активных категорий: 25 из 26 | Товаров в поиске: 11655
+            Обновлено: 18.12.2026 13:55 | Активных категорий: 25 из 26 | Товаров в поиске: 11497
         </div>
 
         <div class="categories" id="categoriesGrid">
@@ -480,6 +487,32 @@
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
         }
+        function escJs(s){
+            return String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/</g, '\\x3c').replace(/>/g, '\\x3e');
+        }
+        function copyText(text, btn){
+            const done = () => {
+                const old = btn.innerHTML;
+                btn.innerHTML = '✓ Скопировано';
+                setTimeout(() => { btn.innerHTML = old; }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+        function fallbackCopy(text, done){
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position='fixed';
+            ta.style.opacity='0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch(e) { prompt('Скопируйте вручную:', text); }
+            document.body.removeChild(ta);
+        }
+
         const fmt = n => (n == null ? '—' : n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}));
 
         function renderSearch(query){
@@ -541,12 +574,17 @@
                             return `<a class="result-cat-link" href="${href}">${esc(c.name)}<span class="result-cat-price">${pricePart}</span><span class="result-cat-disc">${discPart}</span></a>`;
                         }).join('') + '</div>';
                     }
+                    // №76: артикул — кнопка копирования
+                    const safeId = escJs(item.id || '');
+                    const articleBlock = item.id
+                        ? `<span class="result-id" onclick="event.preventDefault(); event.stopPropagation(); copyText('${safeId}', this)">🔖 Арт: ${esc(item.id)} 📋</span>`
+                        : `<span class="result-id">—</span>`;
                     return `<div class="result-card">
                         <div class="result-name">${esc(item.name)}</div>
                         <div class="result-meta">
                             <span class="result-price">${priceStr}</span>
                             ${discsHtml}
-                            <span class="result-id">Арт: ${esc(item.id)}</span>
+                            ${articleBlock}
                             <span>Магазинов: ${item.stores_count}</span>
                         </div>
                         ${catsHtml}
