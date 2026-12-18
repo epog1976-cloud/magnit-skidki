@@ -61,7 +61,6 @@
             opacity: 0.6;
             pointer-events: none;
         }
-        /* №56: кнопка «×» очистки */
         .search-box .clear-btn {
             position: absolute;
             right: 12px;
@@ -151,29 +150,19 @@
             padding: 14px;
             margin-bottom: 10px;
             box-shadow: var(--shadow);
-            text-decoration: none;
-            display: block;
-            transition: transform 0.15s, box-shadow 0.15s, background 0.3s, color 0.3s;
             border: 1px solid var(--border);
+            transition: transform 0.15s, box-shadow 0.15s, background 0.3s, color 0.3s;
         }
         .result-card:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 14px rgba(0,0,0,0.3);
-        }
-        .result-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 6px;
         }
         .result-name {
             font-weight: 600;
             font-size: 15px;
             word-break: break-word;
             line-height: 1.3;
-            flex: 1 1 100%;
+            margin-bottom: 8px;
         }
         .result-meta {
             display: flex;
@@ -182,11 +171,17 @@
             align-items: baseline;
             font-size: 13px;
             color: var(--muted);
+            margin-bottom: 6px;
         }
         .result-price {
             font-weight: 800;
             color: var(--red);
             font-size: 16px;
+        }
+        .result-discs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
         }
         .result-disc {
             background: var(--red);
@@ -196,13 +191,39 @@
             padding: 2px 7px;
             border-radius: 8px;
         }
-        .result-cat {
+        .result-cats {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed var(--border);
+        }
+        .result-cat-link {
             color: var(--blue);
             font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
         }
-        .result-id {
-            font-size: 12px;
+        .result-cat-link:hover { text-decoration: underline; }
+        .result-cat-price {
+            color: var(--red);
+            font-weight: 700;
+        }
+        .result-cat-disc {
             color: var(--muted);
+            font-weight: 400;
+            font-size: 12px;
+        }
+        .result-cats-inline {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 13px;
         }
         .empty-results {
             background: var(--card);
@@ -211,6 +232,10 @@
             padding: 30px;
             border-radius: 12px;
             box-shadow: var(--shadow);
+        }
+        .result-id {
+            font-size: 12px;
+            color: var(--muted);
         }
     </style>
 </head>
@@ -229,7 +254,7 @@
         </div>
 
         <div class="update-info">
-            Обновлено: 18.12.2026 12:28 | Активных категорий: 25 из 26 | Товаров в поиске: 25186
+            Обновлено: 18.12.2026 13:22 | Активных категорий: 25 из 26 | Товаров в поиске: 11655
         </div>
 
         <div class="categories" id="categoriesGrid">
@@ -460,7 +485,6 @@
         function renderSearch(query){
             const q = query.trim().toLowerCase();
 
-            // №56: показываем/скрываем кнопку очистки
             if (query.length > 0) clearBtn.classList.add('visible');
             else clearBtn.classList.remove('visible');
 
@@ -468,7 +492,7 @@
                 categoriesGrid.style.display = '';
                 searchResults.classList.remove('active');
                 searchResults.innerHTML = '';
-                document.title = DEFAULT_TITLE;  // №58
+                document.title = DEFAULT_TITLE;
                 return;
             }
 
@@ -480,11 +504,12 @@
                 const aScore = (a.id && a.id.toLowerCase().startsWith(q)) ? 0 : 1;
                 const bScore = (b.id && b.id.toLowerCase().startsWith(q)) ? 0 : 1;
                 if (aScore !== bScore) return aScore - bScore;
-                if (b.disc !== a.disc) return b.disc - a.disc;
+                const aMaxDisc = (a.discs && a.discs.length) ? a.discs[0] : 0;
+                const bMaxDisc = (b.discs && b.discs.length) ? b.discs[0] : 0;
+                if (bMaxDisc !== aMaxDisc) return bMaxDisc - aMaxDisc;
                 return (a.min_price ?? Infinity) - (b.min_price ?? Infinity);
             });
 
-            // №58: заголовок вкладки
             document.title = filtered.length
                 ? `Найдено: ${filtered.length} — Скидки Магнит`
                 : `Ничего не найдено — Скидки Магнит`;
@@ -500,20 +525,32 @@
             const html = '<div class="count">Найдено: ' + filtered.length + '</div>' +
                 filtered.slice(0, 200).map(item => {
                     const priceStr = item.min_price != null ? fmt(item.min_price) + ' ₽' : '—';
-                    const discStr = (item.disc || 0) > 0 ? '<span class="result-disc">−' + item.disc + '%</span>' : '';
-                    const href = 'html/' + item.slug + '.html' + (item.id ? '#art-' + encodeURIComponent(item.id) : '');
-                    return `<a class="result-card" href="${href}">
-                        <div class="result-row">
-                            <div class="result-name">${esc(item.name)}</div>
-                        </div>
+                    const discs = Array.isArray(item.discs) ? item.discs : [];
+                    const discsHtml = discs.length
+                        ? '<div class="result-discs">' + discs.map(d => '<span class="result-disc">−' + d + '%</span>').join('') + '</div>'
+                        : '';
+                    const cats = Array.isArray(item.cats) ? item.cats : [];
+                    let catsHtml = '';
+                    if (cats.length === 1) {
+                        catsHtml = `<div class="result-cats-inline"><a class="result-cat-link" href="html/${cats[0].slug}.html${item.id ? '#art-' + encodeURIComponent(item.id) : ''}">${esc(cats[0].name)}</a></div>`;
+                    } else if (cats.length > 1) {
+                        catsHtml = '<div class="result-cats">' + cats.map(c => {
+                            const href = 'html/' + c.slug + '.html' + (item.id ? '#art-' + encodeURIComponent(item.id) : '');
+                            const pricePart = c.min_price != null ? ` — ${fmt(c.min_price)} ₽` : '';
+                            const discPart = (c.disc || 0) > 0 ? ` (${c.disc}%)` : '';
+                            return `<a class="result-cat-link" href="${href}">${esc(c.name)}<span class="result-cat-price">${pricePart}</span><span class="result-cat-disc">${discPart}</span></a>`;
+                        }).join('') + '</div>';
+                    }
+                    return `<div class="result-card">
+                        <div class="result-name">${esc(item.name)}</div>
                         <div class="result-meta">
                             <span class="result-price">${priceStr}</span>
-                            ${discStr}
-                            <span class="result-cat">${esc(item.cat)}</span>
+                            ${discsHtml}
                             <span class="result-id">Арт: ${esc(item.id)}</span>
                             <span>Магазинов: ${item.stores_count}</span>
                         </div>
-                    </a>`;
+                        ${catsHtml}
+                    </div>`;
                 }).join('') +
                 (filtered.length > 200 ? '<div class="count" style="margin-top:12px">Показаны первые 200 результатов. Уточните запрос.</div>' : '');
 
@@ -522,14 +559,12 @@
 
         searchInput.addEventListener('input', (e) => renderSearch(e.target.value));
 
-        // №56: кнопка «×» — очищает поле и возвращает плитку категорий
         clearBtn.addEventListener('click', () => {
             searchInput.value = '';
             renderSearch('');
             searchInput.focus();
         });
 
-        // Esc в поле поиска — тоже очистка
         searchInput.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 searchInput.value = '';
