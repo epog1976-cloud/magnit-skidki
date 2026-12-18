@@ -11,6 +11,7 @@
             --gradient:linear-gradient(135deg,#1e1b4b 0%,#312e81 100%);
             --shadow:0 4px 6px rgba(0,0,0,0.3);
             --red:#ff4757;
+            --orange:#f59e0b;
         }
         [data-theme="light"] {
             --bg:#f4f5f7;--card:#fff;--text:#1a1a1a;--muted:#7a7f87;
@@ -18,6 +19,7 @@
             --gradient:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
             --shadow:0 4px 6px rgba(0,0,0,0.1);
             --red:#e30613;
+            --orange:#d97706;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -88,6 +90,69 @@
             font-size: 13px;
             opacity: 0.8;
             margin-bottom: 20px;
+        }
+        .new-items { display: none; margin-bottom: 20px; }
+        .new-items.active { display: block; }
+        .new-items .section-title {
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .new-item {
+            background: var(--card);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 8px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-decoration: none;
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .new-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .new-item .badge {
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        .new-item .name {
+            font-weight: 600;
+            font-size: 14px;
+            flex: 1 1 100%;
+            word-break: break-word;
+            line-height: 1.3;
+        }
+        .new-item .meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: baseline;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .new-item .price {
+            color: var(--red);
+            font-weight: 700;
+        }
+        .new-item .disc {
+            background: var(--red);
+            color: #fff;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 6px;
+        }
+        .new-item .cat {
+            color: var(--blue);
+            font-weight: 600;
         }
         .categories {
             display: grid;
@@ -261,7 +326,12 @@
         </div>
 
         <div class="update-info">
-            Обновлено: 18.12.2026 15:02 | Активных категорий: 25 из 26 | Товаров в поиске: 12403
+            Обновлено: 18.12.2026 20:23 | Активных категорий: 25 из 26 | Товаров в поиске: 12403
+        </div>
+
+        <div class="new-items" id="newItemsBlock">
+            <div class="section-title" id="newItemsTitle"></div>
+            <div id="newItemsList"></div>
         </div>
 
         <div class="categories" id="categoriesGrid">
@@ -453,6 +523,7 @@
     </div>
 
     <script src="search_index.js"></script>
+    <script src="new_items.js"></script>
 
     <script>
         (function(){
@@ -514,6 +585,35 @@
         }
 
         const fmt = n => (n == null ? '—' : n.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+        function renderNewItems() {
+            const block = document.getElementById('newItemsBlock');
+            const titleEl = document.getElementById('newItemsTitle');
+            const listEl = document.getElementById('newItemsList');
+            const items = Array.isArray(window.NEW_ITEMS) ? window.NEW_ITEMS : [];
+            if (!items.length) {
+                block.classList.remove('active');
+                return;
+            }
+            block.classList.add('active');
+            const total = items.length;
+            const show = items.slice(0, 20);
+            titleEl.textContent = `🆕 Новинки (${total})`;
+            listEl.innerHTML = show.map(item => {
+                const badge = item.kind === 'new' ? '🆕' : '🔥';
+                const href = 'html/' + item.slug + '.html' + (item.id ? '#art-' + encodeURIComponent(item.id) : '');
+                return `<a class="new-item" href="${href}">
+                    <span class="badge">${badge}</span>
+                    <div class="name">${esc(item.name)}</div>
+                    <div class="meta">
+                        <span class="price">${item.min_price != null ? fmt(item.min_price) + ' ₽' : '—'}</span>
+                        <span class="disc">−${item.disc}%</span>
+                        <span class="cat">${esc(item.cat)}</span>
+                    </div>
+                </a>`;
+            }).join('') + (total > 20 ? `<div class="update-info" style="margin-top:10px">Показано 20 из ${total}. Уточните поиск — или найдите в категориях.</div>` : '');
+        }
+        renderNewItems();
 
         function renderSearch(query){
             const q = query.trim().toLowerCase();
