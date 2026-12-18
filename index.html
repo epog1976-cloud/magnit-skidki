@@ -261,7 +261,7 @@
         </div>
 
         <div class="update-info">
-            Обновлено: 18.12.2026 13:55 | Активных категорий: 25 из 26 | Товаров в поиске: 11497
+            Обновлено: 18.12.2026 15:02 | Активных категорий: 25 из 26 | Товаров в поиске: 12403
         </div>
 
         <div class="categories" id="categoriesGrid">
@@ -574,7 +574,6 @@
                             return `<a class="result-cat-link" href="${href}">${esc(c.name)}<span class="result-cat-price">${pricePart}</span><span class="result-cat-disc">${discPart}</span></a>`;
                         }).join('') + '</div>';
                     }
-                    // №76: артикул — кнопка копирования
                     const safeId = escJs(item.id || '');
                     const articleBlock = item.id
                         ? `<span class="result-id" onclick="event.preventDefault(); event.stopPropagation(); copyText('${safeId}', this)">🔖 Арт: ${esc(item.id)} 📋</span>`
