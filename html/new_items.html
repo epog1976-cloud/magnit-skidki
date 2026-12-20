@@ -83,8 +83,13 @@ const items = Array.isArray(window.NEW_ITEMS) ? window.NEW_ITEMS : [];
 if (!items.length) {
     listEl.innerHTML = '<div class="empty">Новинок нет</div>';
 } else {
-    listEl.innerHTML = '<div class="count">Найдено новинок: ' + items.length + '</div>' +
-        items.map(item => {
+    // №87: сортировка как в категориях — по скидке (убывание), затем по цене (возрастание)
+    const sorted = [...items].sort((a, b) => {
+        if ((b.disc || 0) !== (a.disc || 0)) return (b.disc || 0) - (a.disc || 0);
+        return (a.min_price ?? Infinity) - (b.min_price ?? Infinity);
+    });
+    listEl.innerHTML = '<div class="count">Найдено новинок: ' + sorted.length + '</div>' +
+        sorted.map(item => {
             const badge = item.kind === 'new' ? '🆕' : '🔥';
             const href = item.slug + '.html' + (item.id ? '#art-' + encodeURIComponent(item.id) : '');
             return `<a class="new-item" href="${href}">
